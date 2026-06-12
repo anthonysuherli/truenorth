@@ -1,16 +1,16 @@
 {
-  "name": "superpowers",
-  "description": "Core skills library for Claude Code: TDD, debugging, collaboration patterns, and proven techniques",
-  "version": "5.1.0",
+  "name": "truenorth",
+  "description": "truenorth — extended software development methodology for coding agents: vision alignment, TDD, debugging, and proven techniques for reliably automating multi-feature implementations",
+  "version": "1.0.0",
   "author": {
-    "name": "Jesse Vincent",
-    "email": "jesse@fsck.com"
+    "name": "Anthony Suherli"
   },
-  "homepage": "https://github.com/obra/superpowers",
-  "repository": "https://github.com/obra/superpowers",
+  "homepage": "https://github.com/anthonysuherli/truenorth",
+  "repository": "https://github.com/anthonysuherli/truenorth",
   "license": "MIT",
   "keywords": [
     "skills",
+    "vision-alignment",
     "tdd",
     "debugging",
     "collaboration",

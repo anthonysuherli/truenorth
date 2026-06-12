@@ -1,5 +1,5 @@
 /**
- * Superpowers plugin for OpenCode.ai
+ * truenorth plugin for OpenCode.ai
  *
  * Injects superpowers bootstrap context via system prompt transform.
  * Auto-registers skills directory via config hook (no symlinks needed).

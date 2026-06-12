@@ -1,5 +1,5 @@
 ---
-name: using-superpowers
+name: using-truenorth
 description: Use when starting any conversation - establishes how to find and use skills, requiring Skill tool invocation before ANY response including clarifying questions
 ---
 
@@ -95,6 +95,14 @@ These thoughts mean STOP—you're rationalizing:
 | "I know what that means" | Knowing the concept ≠ using the skill. Invoke it. |
 
 ## Skill Priority
+
+## Vision Gate
+
+Before any creative work begins, check for `docs/truenorth/vision.md`:
+- **File missing:** invoke `truenorth:vision-alignment` BEFORE brainstorming. Do not proceed to brainstorming until vision-alignment completes and the human ratifies the vision.
+- **File present:** invoke `truenorth:brainstorming` as usual; the preflight at the start of brainstorming reads the vision and confirms alignment.
+
+This check takes precedence over the normal skill priority order below. It applies to the same "creative work" boundary that brainstorming gates: building features, adding functionality, modifying behavior. It does NOT apply to debugging, code review, or other non-creative tasks.
 
 When multiple skills could apply, use this order:
 

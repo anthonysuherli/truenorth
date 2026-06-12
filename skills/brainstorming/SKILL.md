@@ -21,12 +21,13 @@ Every project goes through this process. A todo list, a single-function utility,
 
 You MUST create a task for each of these items and complete them in order:
 
+0. **Vision preflight** — read `docs/truenorth/vision.md`; restate the End Goals in one paragraph; confirm the feature you are about to design serves at least one End Goal and violates no Invariant or Non-Goal. If a conflict exists, stop and invoke truenorth:vision-alignment for an amendment before proceeding.
 1. **Explore project context** — check files, docs, recent commits
 2. **Offer visual companion** (if topic will involve visual questions) — this is its own message, not combined with a clarifying question. See the Visual Companion section below.
 3. **Ask clarifying questions** — one at a time, understand purpose/constraints/success criteria
 4. **Propose 2-3 approaches** — with trade-offs and your recommendation
 5. **Present design** — in sections scaled to their complexity, get user approval after each section
-6. **Write design doc** — save to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
+6. **Write design doc** — save to `docs/truenorth/specs/YYYY-MM-DD-<topic>-design.md` and commit. Include a `**Vision goals served:**` line citing the End Goals from `docs/truenorth/vision.md` that this feature advances.
 7. **Spec self-review** — quick inline check for placeholders, contradictions, ambiguity, scope (see below)
 8. **User reviews written spec** — ask user to review the spec file before proceeding
 9. **Transition to implementation** — invoke writing-plans skill to create implementation plan
@@ -35,6 +36,9 @@ You MUST create a task for each of these items and complete them in order:
 
 ```dot
 digraph brainstorming {
+    "Vision preflight" [shape=box];
+    "Conflict with vision?" [shape=diamond];
+    "Invoke vision-alignment for amendment" [shape=box];
     "Explore project context" [shape=box];
     "Visual questions ahead?" [shape=diamond];
     "Offer Visual Companion\n(own message, no other content)" [shape=box];
@@ -47,6 +51,10 @@ digraph brainstorming {
     "User reviews spec?" [shape=diamond];
     "Invoke writing-plans skill" [shape=doublecircle];
 
+    "Vision preflight" -> "Conflict with vision?" [label="check"];
+    "Conflict with vision?" -> "Invoke vision-alignment for amendment" [label="yes"];
+    "Conflict with vision?" -> "Explore project context" [label="no, aligned"];
+    "Invoke vision-alignment for amendment" -> "Vision preflight" [label="after amendment"];
     "Explore project context" -> "Visual questions ahead?";
     "Visual questions ahead?" -> "Offer Visual Companion\n(own message, no other content)" [label="yes"];
     "Visual questions ahead?" -> "Ask clarifying questions" [label="no"];
@@ -68,6 +76,19 @@ digraph brainstorming {
 ## The Process
 
 **Understanding the idea:**
+
+**Vision preflight (mandatory before any brainstorming):**
+
+Read `docs/truenorth/vision.md`. If the file does not exist, stop — invoke `truenorth:vision-alignment` first. The vision must be ratified before brainstorming any feature.
+
+When the file exists: restate the End Goals in one paragraph. Confirm that the feature requested:
+- Serves at least one End Goal, AND
+- Violates none of the Invariants, AND
+- Does not contradict the Non-Goals.
+
+If any of these checks fail: state the conflict explicitly, then invoke `truenorth:vision-alignment` to propose an amendment. Do not proceed with brainstorming until the vision is updated or the feature scope is adjusted to fit.
+
+If all checks pass: announce the vision alignment (one sentence) and continue.
 
 - Check out the current project state first (files, docs, recent commits)
 - Before asking detailed questions, assess scope: if the request describes multiple independent subsystems (e.g., "build a platform with chat, file storage, billing, and analytics"), flag this immediately. Don't spend questions refining details of a project that needs to be decomposed first.
@@ -108,7 +129,7 @@ digraph brainstorming {
 
 **Documentation:**
 
-- Write the validated design (spec) to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
+- Write the validated design (spec) to `docs/truenorth/specs/YYYY-MM-DD-<topic>-design.md`
   - (User preferences for spec location override this default)
 - Use elements-of-style:writing-clearly-and-concisely skill if available
 - Commit the design document to git

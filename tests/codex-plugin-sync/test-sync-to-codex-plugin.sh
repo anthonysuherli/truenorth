@@ -205,7 +205,7 @@ EOF
 
     cat > "$repo/.codex-plugin/plugin.json" <<EOF
 {
-  "name": "superpowers",
+  "name": "truenorth",
   "version": "$MANIFEST_VERSION"
 }
 EOF
@@ -295,7 +295,7 @@ write_synced_destination_fixture() {
 
     cat > "$repo/plugins/truenorth/.codex-plugin/plugin.json" <<EOF
 {
-  "name": "superpowers",
+  "name": "truenorth",
   "version": "$MANIFEST_VERSION"
 }
 EOF

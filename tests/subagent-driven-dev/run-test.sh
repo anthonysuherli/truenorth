@@ -4,7 +4,7 @@
 #
 # Example:
 #   ./run-test.sh go-fractals
-#   ./run-test.sh svelte-todo --plugin-dir /path/to/superpowers
+#   ./run-test.sh svelte-todo --plugin-dir /path/to/truenorth
 
 set -e
 

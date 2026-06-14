@@ -4,9 +4,9 @@
 
 **Goal:** Fork superpowers v5.1.0 into an independent plugin named `truenorth`, add the `vision-alignment` skill and `docs/truenorth/vision.md` artifact, wire the triggering logic in the bootstrap, and integrate vision preflight into brainstorming and writing-plans.
 
-**Architecture:** Full fork of the superpowers repo; all 14 existing skills are carried over unchanged except brainstorming (vision preflight added) and writing-plans (`Vision goals served:` field added). A new `vision-alignment` skill is created. The `using-superpowers` skill is renamed `using-truenorth` and gains the vision-gate triggering rule. The session-start hook is updated to inject the renamed bootstrap. All `superpowers:` cross-references and `docs/superpowers/` paths are updated throughout.
+**Architecture:** Full fork of the superpowers repo; all 14 existing skills are carried over unchanged except brainstorming (vision preflight added) and writing-plans (`Vision goals served:` field added). A new `vision-alignment` skill is created. The `using-superpowers` skill is renamed `using-truenorth` and gains the vision-gate triggering rule. The session-start hook is updated to inject the renamed bootstrap. All `truenorth:` cross-references and `docs/truenorth/` paths are updated throughout.
 
-**Vision goals served:** Establish durable human-ratified project intent (truenorth sub-project 1, spec at `docs/superpowers/specs/2026-06-10-truenorth-vision-alignment-design.md`).
+**Vision goals served:** Establish durable human-ratified project intent (truenorth sub-project 1, spec at `docs/truenorth/specs/2026-06-10-truenorth-vision-alignment-design.md`).
 
 **Tech Stack:** Bash (hooks), Markdown (skills/README), JSON (plugin manifests).
 
@@ -24,23 +24,23 @@
 - `.claude-plugin/plugin.json` — name, description, homepage, repository
 - `package.json` — name field
 - `hooks/session-start` — using-superpowers → using-truenorth path; session context string; legacy skills warning path
-- `skills/using-truenorth/SKILL.md` — name frontmatter; add vision-gate section; superpowers: → truenorth: refs
-- `skills/using-truenorth/references/gemini-tools.md` — superpowers: → truenorth:
-- `skills/brainstorming/SKILL.md` — add vision preflight step 0; add `Vision goals served:` to spec template; `docs/superpowers/` → `docs/truenorth/`
-- `skills/brainstorming/spec-document-reviewer-prompt.md` — `docs/superpowers/` → `docs/truenorth/`
+- `skills/using-truenorth/SKILL.md` — name frontmatter; add vision-gate section; truenorth: → truenorth: refs
+- `skills/using-truenorth/references/gemini-tools.md` — truenorth: → truenorth:
+- `skills/brainstorming/SKILL.md` — add vision preflight step 0; add `Vision goals served:` to spec template; `docs/truenorth/` → `docs/truenorth/`
+- `skills/brainstorming/spec-document-reviewer-prompt.md` — `docs/truenorth/` → `docs/truenorth/`
 - `skills/brainstorming/visual-companion.md` — `.superpowers/` → `.truenorth/`
 - `skills/brainstorming/scripts/start-server.sh` — `.superpowers/brainstorm` → `.truenorth/brainstorm`
 - `skills/brainstorming/scripts/stop-server.sh` — `.superpowers/` comment → `.truenorth/`
-- `skills/brainstorming/scripts/frame-template.html` — Superpowers branding → truenorth
-- `skills/writing-plans/SKILL.md` — plan header: add `Vision goals served:` field; `docs/superpowers/` → `docs/truenorth/`; `superpowers:` → `truenorth:`
-- `skills/executing-plans/SKILL.md` — `superpowers:` → `truenorth:`
-- `skills/subagent-driven-development/SKILL.md` — `superpowers:` → `truenorth:`; `docs/superpowers/` → `docs/truenorth/`; `~/.config/superpowers/` → `~/.config/truenorth/`
-- `skills/systematic-debugging/SKILL.md` — `superpowers:` → `truenorth:`
-- `skills/writing-skills/SKILL.md` — `superpowers:` → `truenorth:`
-- `skills/writing-skills/testing-skills-with-subagents.md` — `superpowers:` → `truenorth:`
-- `skills/requesting-code-review/SKILL.md` — `docs/superpowers/` → `docs/truenorth/`
-- `skills/using-git-worktrees/SKILL.md` — `~/.config/superpowers/` → `~/.config/truenorth/`
-- `skills/finishing-a-development-branch/SKILL.md` — `~/.config/superpowers/` → `~/.config/truenorth/`
+- `skills/brainstorming/scripts/frame-template.html` — truenorth branding → truenorth
+- `skills/writing-plans/SKILL.md` — plan header: add `Vision goals served:` field; `docs/truenorth/` → `docs/truenorth/`; `truenorth:` → `truenorth:`
+- `skills/executing-plans/SKILL.md` — `truenorth:` → `truenorth:`
+- `skills/subagent-driven-development/SKILL.md` — `truenorth:` → `truenorth:`; `docs/truenorth/` → `docs/truenorth/`; `~/.config/truenorth/` → `~/.config/truenorth/`
+- `skills/systematic-debugging/SKILL.md` — `truenorth:` → `truenorth:`
+- `skills/writing-skills/SKILL.md` — `truenorth:` → `truenorth:`
+- `skills/writing-skills/testing-skills-with-subagents.md` — `truenorth:` → `truenorth:`
+- `skills/requesting-code-review/SKILL.md` — `docs/truenorth/` → `docs/truenorth/`
+- `skills/using-git-worktrees/SKILL.md` — `~/.config/truenorth/` → `~/.config/truenorth/`
+- `skills/finishing-a-development-branch/SKILL.md` — `~/.config/truenorth/` → `~/.config/truenorth/`
 - `README.md` — rebrand to truenorth
 
 **New test file:**
@@ -163,26 +163,26 @@ This check takes precedence over the normal skill priority order below. It appli
 
 ```
 
-- [ ] **Step 5: Update all `superpowers:` references in `skills/using-truenorth/SKILL.md`**
+- [ ] **Step 5: Update all `truenorth:` references in `skills/using-truenorth/SKILL.md`**
 
-Using replace_all: `superpowers:` → `truenorth:` throughout the entire file.
+Using replace_all: `truenorth:` → `truenorth:` throughout the entire file.
 
 Verify:
 
 ```bash
-grep -c "superpowers:" skills/using-truenorth/SKILL.md && echo "(should be 0)"
+grep -c "truenorth:" skills/using-truenorth/SKILL.md && echo "(should be 0)"
 ```
 
 Expected: `0`
 
 - [ ] **Step 6: Update `skills/using-truenorth/references/gemini-tools.md`**
 
-Using replace_all: `superpowers:` → `truenorth:` throughout the file.
+Using replace_all: `truenorth:` → `truenorth:` throughout the file.
 
 Verify:
 
 ```bash
-grep -c "superpowers:" skills/using-truenorth/references/gemini-tools.md && echo "(should be 0)"
+grep -c "truenorth:" skills/using-truenorth/references/gemini-tools.md && echo "(should be 0)"
 ```
 
 Expected: `0`
@@ -215,7 +215,7 @@ git commit -m "rebrand: rename using-superpowers → using-truenorth, add vision
 The hook has three strings to update:
 1. The `SKILL.md` path it reads: `skills/using-superpowers/SKILL.md` → `skills/using-truenorth/SKILL.md`
 2. The `session_context` variable string: `"superpowers"` → `"truenorth"` (in two places: "You have superpowers." and `using-superpowers` skill name)
-3. The legacy skills warning path: `~/.config/superpowers/skills` → `~/.config/truenorth/skills`
+3. The legacy skills warning path: `~/.config/truenorth/skills` → `~/.config/truenorth/skills`
 
 - [ ] **Step 1: Write the verification command (expect FAIL before changes)**
 
@@ -244,7 +244,7 @@ using_superpowers_content=$(cat "${PLUGIN_ROOT}/skills/using-truenorth/SKILL.md"
 Find:
 
 ```bash
-session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'superpowers:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n\n${warning_escaped}\n</EXTREMELY_IMPORTANT>"
+session_context="<EXTREMELY_IMPORTANT>\nYou have superpowers.\n\n**Below is the full content of your 'truenorth:using-superpowers' skill - your introduction to using skills. For all other skills, use the 'Skill' tool:**\n\n${using_superpowers_escaped}\n\n${warning_escaped}\n</EXTREMELY_IMPORTANT>"
 ```
 
 Replace with:
@@ -272,7 +272,7 @@ Update the warning message text accordingly:
 Find:
 
 ```bash
-    warning_message="\n\n<important-reminder>IN YOUR FIRST REPLY AFTER SEEING THIS MESSAGE YOU MUST TELL THE USER:⚠️ **WARNING:** Superpowers now uses Claude Code's skills system. Custom skills in ~/.config/superpowers/skills will not be read. Move custom skills to ~/.claude/skills instead. To make this message go away, remove ~/.config/superpowers/skills</important-reminder>"
+    warning_message="\n\n<important-reminder>IN YOUR FIRST REPLY AFTER SEEING THIS MESSAGE YOU MUST TELL THE USER:⚠️ **WARNING:** truenorth now uses Claude Code's skills system. Custom skills in ~/.config/truenorth/skills will not be read. Move custom skills to ~/.claude/skills instead. To make this message go away, remove ~/.config/truenorth/skills</important-reminder>"
 ```
 
 Replace with:
@@ -516,7 +516,7 @@ If all checks pass: announce the vision alignment (one sentence) and continue.
 In the `**Documentation:**` section, find:
 
 ```
-- Write the validated design (spec) to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md`
+- Write the validated design (spec) to `docs/truenorth/specs/YYYY-MM-DD-<topic>-design.md`
 ```
 
 Replace with:
@@ -528,7 +528,7 @@ Replace with:
 Also update the checklist line (step 6):
 
 ```
-6. **Write design doc** — save to `docs/superpowers/specs/YYYY-MM-DD-<topic>-design.md` and commit
+6. **Write design doc** — save to `docs/truenorth/specs/YYYY-MM-DD-<topic>-design.md` and commit
 ```
 
 →
@@ -574,7 +574,7 @@ Replace with:
 
 - [ ] **Step 6: Update `skills/brainstorming/spec-document-reviewer-prompt.md`**
 
-Replace `docs/superpowers/specs/` → `docs/truenorth/specs/` (replace_all).
+Replace `docs/truenorth/specs/` → `docs/truenorth/specs/` (replace_all).
 
 - [ ] **Step 7: Re-run the verification command — expect PASS**
 
@@ -635,18 +635,18 @@ Replace with:
 
 - [ ] **Step 3: Update the save path in `skills/writing-plans/SKILL.md`**
 
-Replace `docs/superpowers/plans/` → `docs/truenorth/plans/` (replace_all).
+Replace `docs/truenorth/plans/` → `docs/truenorth/plans/` (replace_all).
 
-- [ ] **Step 4: Update `superpowers:` cross-refs in `skills/writing-plans/SKILL.md`**
+- [ ] **Step 4: Update `truenorth:` cross-refs in `skills/writing-plans/SKILL.md`**
 
-Replace `superpowers:` → `truenorth:` (replace_all).
+Replace `truenorth:` → `truenorth:` (replace_all).
 
 - [ ] **Step 5: Re-run the verification command — expect PASS**
 
 ```bash
 grep -q "Vision goals served" skills/writing-plans/SKILL.md && echo vision-field-PASS
 grep -q "docs/truenorth/plans/" skills/writing-plans/SKILL.md && echo path-PASS
-grep -c "superpowers:" skills/writing-plans/SKILL.md && echo "(should be 0)"
+grep -c "truenorth:" skills/writing-plans/SKILL.md && echo "(should be 0)"
 grep -c "docs/superpowers" skills/writing-plans/SKILL.md && echo "(should be 0)"
 ```
 
@@ -661,7 +661,7 @@ git commit -m "feat: add Vision goals served field to writing-plans; update path
 
 ---
 
-### Task 7: Update cross-skill superpowers: references and paths across remaining skills
+### Task 7: Update cross-skill truenorth: references and paths across remaining skills
 
 This task does bulk find-replace in seven skills. Each is a discrete edit+verify. All changes in this task commit together.
 
@@ -678,7 +678,7 @@ This task does bulk find-replace in seven skills. Each is a discrete edit+verify
 - [ ] **Step 1: Write the verification command (expect non-zero counts before changes)**
 
 ```bash
-grep -rh "superpowers:" skills/executing-plans/ skills/subagent-driven-development/ \
+grep -rh "truenorth:" skills/executing-plans/ skills/subagent-driven-development/ \
   skills/systematic-debugging/ skills/writing-skills/ \
   skills/requesting-code-review/ skills/using-git-worktrees/ \
   skills/finishing-a-development-branch/ | wc -l
@@ -688,8 +688,8 @@ Expected: non-zero number (approximately 20+)
 
 - [ ] **Step 2: Update `skills/executing-plans/SKILL.md`**
 
-- Replace all `superpowers:` → `truenorth:` (replace_all)
-- Replace all `docs/superpowers/` → `docs/truenorth/` (replace_all)
+- Replace all `truenorth:` → `truenorth:` (replace_all)
+- Replace all `docs/truenorth/` → `docs/truenorth/` (replace_all)
 
 Verify:
 
@@ -699,9 +699,9 @@ grep -c "superpowers" skills/executing-plans/SKILL.md && echo "(should be 0)"
 
 - [ ] **Step 3: Update `skills/subagent-driven-development/SKILL.md`**
 
-- Replace all `superpowers:` → `truenorth:` (replace_all)
-- Replace all `docs/superpowers/` → `docs/truenorth/` (replace_all)
-- Replace all `~/.config/superpowers/` → `~/.config/truenorth/` (replace_all)
+- Replace all `truenorth:` → `truenorth:` (replace_all)
+- Replace all `docs/truenorth/` → `docs/truenorth/` (replace_all)
+- Replace all `~/.config/truenorth/` → `~/.config/truenorth/` (replace_all)
 
 Verify:
 
@@ -711,32 +711,32 @@ grep -c "superpowers" skills/subagent-driven-development/SKILL.md && echo "(shou
 
 - [ ] **Step 4: Update `skills/systematic-debugging/SKILL.md`**
 
-- Replace all `superpowers:` → `truenorth:` (replace_all)
+- Replace all `truenorth:` → `truenorth:` (replace_all)
 
 Verify:
 
 ```bash
-grep -c "superpowers:" skills/systematic-debugging/SKILL.md && echo "(should be 0)"
+grep -c "truenorth:" skills/systematic-debugging/SKILL.md && echo "(should be 0)"
 ```
 
 - [ ] **Step 5: Update `skills/writing-skills/SKILL.md` and `testing-skills-with-subagents.md`**
 
 In `skills/writing-skills/SKILL.md`:
-- Replace all `superpowers:` → `truenorth:` (replace_all)
+- Replace all `truenorth:` → `truenorth:` (replace_all)
 
 In `skills/writing-skills/testing-skills-with-subagents.md`:
-- Replace all `superpowers:` → `truenorth:` (replace_all)
+- Replace all `truenorth:` → `truenorth:` (replace_all)
 
 Verify:
 
 ```bash
-grep -c "superpowers:" skills/writing-skills/SKILL.md && echo "(should be 0)"
-grep -c "superpowers:" skills/writing-skills/testing-skills-with-subagents.md && echo "(should be 0)"
+grep -c "truenorth:" skills/writing-skills/SKILL.md && echo "(should be 0)"
+grep -c "truenorth:" skills/writing-skills/testing-skills-with-subagents.md && echo "(should be 0)"
 ```
 
 - [ ] **Step 6: Update `skills/requesting-code-review/SKILL.md`**
 
-- Replace all `docs/superpowers/` → `docs/truenorth/` (replace_all)
+- Replace all `docs/truenorth/` → `docs/truenorth/` (replace_all)
 
 Verify:
 
@@ -746,28 +746,28 @@ grep -c "docs/superpowers" skills/requesting-code-review/SKILL.md && echo "(shou
 
 - [ ] **Step 7: Update `skills/using-git-worktrees/SKILL.md`**
 
-- Replace all `~/.config/superpowers/` → `~/.config/truenorth/` (replace_all)
+- Replace all `~/.config/truenorth/` → `~/.config/truenorth/` (replace_all)
 
 Verify:
 
 ```bash
-grep -c "~/.config/superpowers/" skills/using-git-worktrees/SKILL.md && echo "(should be 0)"
+grep -c "~/.config/truenorth/" skills/using-git-worktrees/SKILL.md && echo "(should be 0)"
 ```
 
 - [ ] **Step 8: Update `skills/finishing-a-development-branch/SKILL.md`**
 
-- Replace all `~/.config/superpowers/` → `~/.config/truenorth/` (replace_all)
+- Replace all `~/.config/truenorth/` → `~/.config/truenorth/` (replace_all)
 
 Verify:
 
 ```bash
-grep -c "~/.config/superpowers/" skills/finishing-a-development-branch/SKILL.md && echo "(should be 0)"
+grep -c "~/.config/truenorth/" skills/finishing-a-development-branch/SKILL.md && echo "(should be 0)"
 ```
 
 - [ ] **Step 9: Re-run the combined verification command — expect 0**
 
 ```bash
-grep -rh "superpowers:" skills/executing-plans/ skills/subagent-driven-development/ \
+grep -rh "truenorth:" skills/executing-plans/ skills/subagent-driven-development/ \
   skills/systematic-debugging/ skills/writing-skills/ \
   skills/requesting-code-review/ skills/using-git-worktrees/ \
   skills/finishing-a-development-branch/ | wc -l
@@ -782,7 +782,7 @@ git add skills/executing-plans/ skills/subagent-driven-development/ \
   skills/systematic-debugging/ skills/writing-skills/ \
   skills/requesting-code-review/ skills/using-git-worktrees/ \
   skills/finishing-a-development-branch/
-git commit -m "rebrand: update superpowers: cross-refs and docs/superpowers/ paths to truenorth"
+git commit -m "rebrand: update truenorth: cross-refs and docs/truenorth/ paths to truenorth"
 ```
 
 ---
@@ -923,7 +923,7 @@ truenorth is a software development methodology plugin for coding agents, forked
 
 **truenorth** adds the missing layer: before any feature design begins, a `vision-alignment` skill establishes a ratified intent artifact (`docs/truenorth/vision.md`) — end goals, non-goals, invariants, acceptance criteria, and planned detours. Every downstream spec and plan cites the vision goals it serves. This targets the dominant failure mode in long-horizon agentic coding: the agent coherently pursues the *wrong* goal.
 
-The evidence base: goal drift is universal among evaluated LM agents and is driven by pattern-matching on in-context behavior, not token distance from the original goal. Removing human-authored requirements and interface specs from coding-agent tasks collapsed resolve rates from 25.9% to 8.4% in SWE-Bench Pro ablations. Intent artifacts are load-bearing, not documentation. (See `docs/superpowers/specs/2026-06-10-truenorth-vision-alignment-design.md` for the full research citations.)
+The evidence base: goal drift is universal among evaluated LM agents and is driven by pattern-matching on in-context behavior, not token distance from the original goal. Removing human-authored requirements and interface specs from coding-agent tasks collapsed resolve rates from 25.9% to 8.4% in SWE-Bench Pro ablations. Intent artifacts are load-bearing, not documentation. (See `docs/truenorth/specs/2026-06-10-truenorth-vision-alignment-design.md` for the full research citations.)
 
 ## How it works
 
@@ -1022,10 +1022,10 @@ git commit -m "test: add vision-alignment skill trigger test prompt"
 
 No new files. Verification only.
 
-- [ ] **Step 1: Grep for stray `superpowers:` cross-references in all skills**
+- [ ] **Step 1: Grep for stray `truenorth:` cross-references in all skills**
 
 ```bash
-grep -rn "superpowers:" skills/ | grep -v "Binary" | grep -v ".superpowers/" | grep -v "# superpowers"
+grep -rn "truenorth:" skills/ | grep -v "Binary" | grep -v ".superpowers/" | grep -v "# superpowers"
 ```
 
 Expected: **no output** (zero matches). If matches appear, fix each file using replace_all before proceeding.
@@ -1091,6 +1091,6 @@ If no fixes were needed, skip this step.
 echo "=== truenorth rebrand verification ==="
 echo "Plugin name:" && grep '"name"' .claude-plugin/plugin.json
 echo "Skills:" && ls skills/
-echo "Stray superpowers: refs:" && (grep -rn "superpowers:" skills/ | grep -v "Binary" | wc -l | xargs echo "count:")
+echo "Stray truenorth: refs:" && (grep -rn "truenorth:" skills/ | grep -v "Binary" | wc -l | xargs echo "count:")
 echo "All done."
 ```

@@ -6,7 +6,7 @@
 
 ## Overview
 
-Add full superpowers support for OpenCode.ai using a native OpenCode plugin architecture that shares core functionality with the existing Codex implementation.
+Add full truenorth support for OpenCode.ai using a native OpenCode plugin architecture that shares core functionality with the existing Codex implementation.
 
 ## Background
 
@@ -17,6 +17,8 @@ OpenCode.ai is a coding agent similar to Claude Code and Codex. Previous attempt
 - **Claude Code**: Native Anthropic plugin system + file-based skills
 - **Codex**: No plugin system → bootstrap markdown + CLI script
 - **OpenCode**: JavaScript/TypeScript plugins with event hooks and custom tools API
+
+> Note: This design was created for superpowers and is being adapted for truenorth (forked from superpowers v5.1.0).
 
 ### OpenCode's Agent System
 
@@ -34,16 +36,16 @@ OpenCode.ai is a coding agent similar to Claude Code and Codex. Previous attempt
    - Used by both Codex and OpenCode implementations
 
 2. **Platform-Specific Wrappers**
-   - Codex: CLI script (`.codex/superpowers-codex`)
-   - OpenCode: Plugin module (`.opencode/plugin/superpowers.js`)
+   - Codex: CLI script (`.codex/truenorth-codex`)
+   - OpenCode: Plugin module (`.opencode/plugin/truenorth.js`)
 
 3. **Skill Directories**
-   - Core: `~/.config/opencode/superpowers/skills/` (or installed location)
+   - Core: `~/.config/opencode/truenorth/skills/` (or installed location)
    - Personal: `~/.config/opencode/skills/` (shadows core skills)
 
 ### Code Reuse Strategy
 
-Extract common functionality from `.codex/superpowers-codex` into shared module:
+Extract common functionality from `.codex/truenorth-codex` into shared module:
 
 ```javascript
 // lib/skills-core.js
@@ -80,7 +82,7 @@ Loads a specific skill's content into the conversation (equivalent to Claude's S
   name: 'use_skill',
   description: 'Load and read a specific skill to guide your work',
   schema: z.object({
-    skill_name: z.string().describe('Name of skill (e.g., "superpowers:brainstorming")')
+    skill_name: z.string().describe('Name of skill (e.g., "truenorth:brainstorming")')
   }),
   execute: async ({ skill_name }) => {
     const { skillPath, content, frontmatter } = resolveAndReadSkill(skill_name);
@@ -97,6 +99,8 @@ ${content}`;
 ```
 
 **Tool 2: `find_skills`**
+
+Lists all available skills in both truenorth and personal skill libraries. Shows skill names, descriptions, and paths to supporting files.
 
 Lists all available skills with metadata.
 

@@ -6,7 +6,7 @@
 
 ## Problem
 
-Superpowers preserves human intent through a chain of artifacts (spec → plan → execution), but nothing in the chain re-validates work against the *original intent* during execution. Verification checks work against the plan, not the vision. As automation scope grows (multi-feature, multi-session runs), the agent's working context and the human's end goal can silently diverge.
+truenorth preserves human intent through a chain of artifacts (spec → plan → execution), but nothing in the chain re-validates work against the *original intent* during execution. Verification checks work against the plan, not the vision. As automation scope grows (multi-feature, multi-session runs), the agent's working context and the human's end goal can silently diverge.
 
 Research grounding (deep-research run, 2026-06-10; 25 sources, 22 adversarially verified claims):
 
@@ -33,7 +33,7 @@ truenorth is four sub-projects, each with its own spec → plan → implementati
 ### Fork structure
 
 - Full fork of superpowers v5.1.0. MIT license and attribution to Jesse Vincent retained; the fork is clearly marked as a derivative. No upstream PRs — this is an independent plugin, per upstream's own guidance that fork-specific work belongs in its own plugin.
-- Rebrand touches: `.claude-plugin/plugin.json` (name `truenorth`, description, repository), `using-superpowers` skill → `using-truenorth`, SessionStart hook content, artifact paths `docs/superpowers/` → `docs/truenorth/`, README.
+- Rebrand touches: `.claude-plugin/plugin.json` (name `truenorth`, description, repository), `using-superpowers` skill → `using-truenorth`, SessionStart hook content, artifact paths `docs/truenorth/` → `docs/truenorth/`, README.
 - All fourteen skills carried over. Their internal discipline (TDD, verification, subagent-driven dev) is unchanged in this sub-project.
 
 ### New skill chain

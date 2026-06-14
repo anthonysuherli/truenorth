@@ -1,3 +1,5 @@
+> Built on [superpowers](https://github.com/obra/superpowers) by [Jesse Vincent](https://github.com/obra) — the agentic dev methodology that actually works. MIT licensed.
+
 # truenorth
 
 truenorth is a software development methodology plugin for coding agents, forked from [superpowers](https://github.com/obra/superpowers) by Jesse Vincent (MIT). It extends the superpowers skill chain to support reliably automated multi-feature implementation under a durable, human-ratified project vision.

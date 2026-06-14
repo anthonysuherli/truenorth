@@ -8,7 +8,7 @@ truenorth is a software development methodology plugin for coding agents, forked
 
 **truenorth** adds the missing layer: before any feature design begins, a `vision-alignment` skill establishes a ratified intent artifact (`docs/truenorth/vision.md`) — end goals, non-goals, invariants, acceptance criteria, and planned detours. Every downstream spec and plan cites the vision goals it serves. This targets the dominant failure mode in long-horizon agentic coding: the agent coherently pursues the *wrong* goal.
 
-The evidence base: goal drift is universal among evaluated LM agents and is driven by pattern-matching on in-context behavior, not token distance from the original goal. Removing human-authored requirements and interface specs from coding-agent tasks collapsed resolve rates from 25.9% to 8.4% in SWE-Bench Pro ablations. Intent artifacts are load-bearing, not documentation. (See `docs/superpowers/specs/2026-06-10-truenorth-vision-alignment-design.md` for the full research citations.)
+The evidence base: goal drift is universal among evaluated LM agents and is driven by pattern-matching on in-context behavior, not token distance from the original goal. Removing human-authored requirements and interface specs from coding-agent tasks collapsed resolve rates from 25.9% to 8.4% in SWE-Bench Pro ablations. Intent artifacts are load-bearing, not documentation. (See `docs/truenorth/specs/2026-06-10-truenorth-vision-alignment-design.md` for the full research citations.)
 
 ## How it works
 

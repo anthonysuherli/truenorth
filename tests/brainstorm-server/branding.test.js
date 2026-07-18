@@ -180,7 +180,7 @@ async function main() {
   });
 
   await test('packaged Codex plugin reads version from .codex-plugin manifest', async () => {
-    const port = 3457;
+    const port = 3467;
     const dir = '/tmp/brainstorm-branding-packaged-codex';
     const packagedVersion = '7.8.9';
     const fixture = createPackagedServerFixture(packagedVersion);

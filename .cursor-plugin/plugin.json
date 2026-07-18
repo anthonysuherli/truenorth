@@ -2,7 +2,7 @@
   "name": "truenorth",
   "displayName": "truenorth",
   "description": "Core skills library: TDD, debugging, vision alignment, collaboration patterns, and proven techniques",
-  "version": "5.1.0",
+  "version": "6.1.1",
   "author": {
     "name": "Anthony Suherli",
     "email": "anthonysuherli@gmail.com"
@@ -20,7 +20,5 @@
     "vision-alignment"
   ],
   "skills": "./skills/",
-  "agents": "./agents/",
-  "commands": "./commands/",
   "hooks": "./hooks/hooks-cursor.json"
 }

@@ -1,7 +1,7 @@
 {
   "name": "truenorth",
   "description": "truenorth — extended software development methodology for coding agents: vision alignment, TDD, debugging, and proven techniques for reliably automating multi-feature implementations",
-  "version": "1.0.0",
+  "version": "6.1.1",
   "author": {
     "name": "Anthony Suherli"
   },

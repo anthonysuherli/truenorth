@@ -1,6 +1,6 @@
 {
   "name": "truenorth",
-  "version": "5.1.0",
+  "version": "6.1.1",
   "description": "An agentic skills framework & software development methodology with vision alignment: planning, TDD, debugging, and collaboration workflows.",
   "author": {
     "name": "Anthony Suherli",
@@ -22,12 +22,13 @@
     "vision-alignment"
   ],
   "skills": "./skills/",
+  "hooks": {},
   "interface": {
     "displayName": "truenorth",
     "shortDescription": "Planning, TDD, debugging, vision alignment, and delivery workflows for coding agents",
     "longDescription": "Use truenorth to guide agent work through vision alignment, brainstorming, implementation planning, test-driven development, systematic debugging, parallel execution, code review, and finish-the-branch workflows.",
     "developerName": "Anthony Suherli",
-    "category": "Coding",
+    "category": "Developer Tools",
     "capabilities": [
       "Interactive",
       "Read",
